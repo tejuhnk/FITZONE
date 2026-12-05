@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Checkout — FITZONE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B35',
+        'on-primary': '#101010',
+        'primary-hover': '#F3632D',
+        'primary-container': '#390C00',
+        'on-primary-container': '#FFDBD0',
+        'surface': '#101010',
+        'surface-container': '#1C1C1C',
+        'surface-container-high': '#262525',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#333333',
+        'outline-variant': '#262525',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#003915',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700;800&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Checkout Header -->
+    <header class="bg-surface border-b border-outline">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <a href="#plans" class="inline-flex items-center gap-2 font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to Plans</span>
+        </a>
+
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+          </div>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">FITZONE</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 text-on-surface-variant">
+          <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">lock</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Secure Checkout</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-12 lg:py-20">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8 flex flex-col gap-10">
+        <header class="flex flex-col gap-2">
+          <span class="font-body text-label-md text-primary uppercase" data-design-text-token="label-md">Step 2 of 2 • Order Confirmation</span>
+          <h1 class="font-headline text-display-md-mobile lg:text-display-md text-on-surface uppercase" data-design-text-token="display-md">
+            COMPLETE YOUR MEMBERSHIP
+          </h1>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Section: Selected Membership & Price Breakdown -->
+          <section class="lg:col-span-7 bg-surface-container border border-outline rounded-md p-8 flex flex-col gap-6">
+            <div class="flex items-start justify-between gap-4 border-b border-outline pb-6">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-body text-label-md text-primary uppercase" data-design-text-token="label-md">Selected Membership</span>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Annual Membership</h2>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Duration: 12 Months • Immediate Activation</p>
+              </div>
+              <span class="bg-primary text-on-primary font-body text-label-sm px-3 py-1 rounded-full uppercase" data-design-text-token="label-sm">Best Value</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <h3 class="font-body text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Plan Features Included</h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md">All Half-Yearly Features</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md">Long-Term Membership</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md">Best Value</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md">Priority Support</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="border-t border-outline pt-6 flex flex-col gap-3">
+              <h3 class="font-body text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Price Breakdown</h3>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Annual Plan (12 Months)</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹[PRICE]</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">GST (18%)</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹[TAX]</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Registration &amp; Activation Fee</span>
+                <span class="font-body text-body-md text-success tabular-nums" data-design-text-token="body-md">₹0</span>
+              </div>
+              <div class="border-t border-outline pt-4 mt-2 flex items-center justify-between">
+                <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Total Amount</span>
+                <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">₹[TOTAL]</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right Section: Payment Summary & Razorpay Checkout -->
+          <aside class="lg:col-span-5 bg-surface-container border border-primary rounded-md p-8 flex flex-col gap-6">
+            <header class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Payment Summary</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                You will be redirected to Razorpay&#39;s secure checkout modal to complete your payment.
+              </p>
+            </header>
+
+            <div class="bg-surface border border-outline rounded p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Member</span>
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Arjun Mehta</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Amount Payable</span>
+                <span class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹[TOTAL]</span>
+              </div>
+            </div>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg px-6 py-4 rounded transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+              <span data-design-text-token="label-lg">Pay Now</span>
+            </button>
+
+            <!-- Razorpay Branding Placeholder & Security Indicator -->
+            <div class="border-t border-outline pt-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-4 bg-surface border border-outline rounded px-4 py-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">account_balance</span>
+                  <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Razorpay</span>
+                </div>
+                <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">UPI • Cards • NetBanking</span>
+              </div>
+
+              <div class="flex items-center justify-center gap-2 text-on-surface-variant">
+                <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">verified_user</span>
+                <span class="font-body text-label-md" data-design-text-token="label-md">256-bit SSL Encrypted • PCI-DSS Compliant</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
